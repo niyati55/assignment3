@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio | Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --primary-blue: #0047ab;
+      --primary-blue-dark: #003380;
+      --accent-coral: #ff7a59;
+      --accent-amber: #ff9f1c;
+      --text-dark: #1e242b;
+      --text-muted: #555e68;
+      --bg-page: #ffffff;
+      --border-light: #e5e9f0;
+      --shadow-card: 0 0.4rem 1.2rem rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 0.8rem 1.8rem rgba(0, 71, 171, 0.14);
+      --radius-sm: 0.4rem;
+      --radius-md: 0.75rem;
+      --transition-base: 0.3s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-dark);
+      background-color: var(--bg-page);
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 72rem;
+      margin: 0 auto;
+    }
+
+    .section {
+      padding: 2.5rem 0;
+    }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+    }
+
+    @keyframes roleColorShift {
+      0% { color: var(--accent-coral); }
+      50% { color: var(--accent-amber); }
+      100% { color: var(--accent-coral); }
+    }
+
+    @keyframes sectionFadeIn {
+      from { opacity: 0; transform: translateY(1.25rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in-section {
+      animation: sectionFadeIn 0.7s ease both;
+    }
+
+    .site-header {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color var(--transition-base);
+    }
+
+    .nav-links a:hover {
+      color: #ffe5d9;
+    }
+
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+    }
+
+    .hero-text {
+      flex: 1 1 55%;
+    }
+
+    .hero-greeting {
+      font-size: clamp(2.5rem, 5.5vw, 4.25rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero-role {
+      font-size: clamp(2.1rem, 4.8vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--accent-coral);
+      margin-top: 0.35rem;
+      animation: roleColorShift 4s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .avatar-frame {
+      width: clamp(12rem, 24vw, 19rem);
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      transition: transform var(--transition-base);
+    }
+
+    .avatar-frame:hover {
+      transform: scale(1.03);
+    }
+
+    .avatar-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      border-radius: var(--radius-sm);
+      padding: 1.35rem 1.25rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-base), background-color var(--transition-base);
+    }
+
+    .skill-card:hover {
+      transform: translateY(-0.35rem);
+      background-color: var(--primary-blue-dark);
+    }
+
+    .skill-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .skill-level {
+      font-size: 0.9rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+
+    .project-card {
+      background-color: #ffffff;
+      border: 0.0625rem solid var(--border-light);
+      border-radius: var(--radius-md);
+      min-height: 13.5rem;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-base), border-color var(--transition-base);
+    }
+
+    .project-card:hover {
+      transform: translateY(-0.35rem);
+      border-color: var(--primary-blue);
+    }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .contact-form {
+      max-width: 29rem;
+      margin: 1.5rem auto 0;
+      background-color: #ffffff;
+      border: 0.0625rem solid #edf0f5;
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-group {
+      margin-bottom: 1.15rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      border: 0.08rem solid #8fa8c8;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 0.7rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: var(--primary-blue);
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color var(--transition-base), transform var(--transition-base);
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-blue-dark);
+      transform: translateY(-0.15rem);
+    }
+
+    .site-footer {
+      margin-top: 2rem;
+    }
+
+    .footer-bar {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      padding: 0.95rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .copyright {
+      font-size: 0.85rem;
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      gap: 1.25rem;
+      margin: 0 auto;
+    }
+
+    .footer-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+    }
+
+    .back-to-top-wrap {
+      display: flex;
+      justify-content: flex-end;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .back-to-top-btn {
+      background-color: var(--primary-blue);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+    }
+
+    @media (max-width: 48rem) {
+      .hero-inner {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 35rem) {
+      .header-inner, .nav-links {
+        justify-content: center;
+      }
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo">My Portfolio</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero fade-in-section">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1 class="hero-greeting">Hi, I am</h1>
+          <p class="hero-role">Full Stack Developer</p>
+          <p class="hero-subtitle">Building modern web applications with MERN stack.</p>
+        </div>
+
+        <div class="hero-media">
+          <div class="avatar-frame" role="img" aria-label="Illustrated profile avatar">
+            <svg viewBox="0 0 240 240" class="avatar-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="120" cy="120" r="120" fill="#d9ecff" />
+              <path d="M120 0 A120 120 0 0 1 120 240 Z" fill="#c3e1ff" />
+              <path d="M42 226 C48 176 80 156 120 156 C160 156 192 176 198 226 A120 120 0 0 1 42 226 Z" fill="#3b5b8c" />
+              <polygon points="104,158 136,158 120,214" fill="#ffffff" />
+              <polygon points="116,166 124,166 127,204 120,218 113,204" fill="#e87a64" />
+              <rect x="106" y="128" width="28" height="34" rx="10" fill="#f2b89c" />
+              <rect x="86" y="64" width="68" height="76" rx="34" fill="#f7c9b0" />
+              <path d="M84 96 C82 54 110 42 136 46 C152 48 158 64 156 92 C148 76 132 70 112 72 C98 74 90 82 84 96 Z" fill="#2b3a4a" />
+              <circle cx="106" cy="102" r="3.5" fill="#2b3a4a" />
+              <circle cx="134" cy="102" r="3.5" fill="#2b3a4a" />
+              <path d="M112 120 Q120 126 128 120" stroke="#b86b52" stroke-width="3" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section fade-in-section">
+      <div class="container">
+        <h2 class="section-heading">About Me</h2>
+        <p>
+          Hello! My name is John Doe, and I am currently learning web development. This is my first
+          portfolio website where I showcase my passion for creating interactive and responsive web
+          pages. I am a student at KR Mangalam University, pursuing a B.Tech degree, and I am deeply
+          interested in technology and coding. I love exploring new skills every day, and I always
+          aim to improve my knowledge in the field of web development. With a hardworking and
+          consistent mindset, I am determined to grow as a developer and build creative projects that
+          make a real impact.
+        </p>
+      </div>
+    </section>
+
+    <section id="skills" class="section fade-in-section">
+      <div class="container">
+        <h2 class="section-heading">My Skills</h2>
+        <div class="skills-grid">
+          <article class="skill-card">
+            <h3 class="skill-title">HTML</h3>
+            <p class="skill-level">Beginner</p>
+          </article>
+          <article class="skill-card">
+            <h3 class="skill-title">CSS</h3>
+            <p class="skill-level">Beginner</p>
+          </article>
+          <article class="skill-card">
+            <h3 class="skill-title">JavaScript</h3>
+            <p class="skill-level">Learning</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section fade-in-section">
+      <div class="container">
+        <h2 class="section-heading">My Projects</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <h3 class="project-title">Project 1</h3>
+            <p class="project-desc">A simple HTML &amp; CSS webpage.</p>
+          </article>
+          <article class="project-card">
+            <h3 class="project-title">Project 2</h3>
+            <p class="project-desc">Another awesome mini project.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section fade-in-section">
+      <div class="container">
+        <h2 class="section-heading">Contact Me</h2>
+        <form class="contact-form" action="#" method="post">
+          <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4" placeholder="write your message" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-bar">
+      <div class="container footer-inner">
+        <p class="copyright">&copy; 2025 John Doe. All rights reserved.</p>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container back-to-top-wrap">
+      <a href="#top" class="back-to-top-btn">&uarr; Back to Top</a>
+    </div>
+  </footer>
+</body>
+</html>
